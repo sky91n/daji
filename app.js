@@ -3,65 +3,6 @@
 
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const toast = document.getElementById("toast");
-  let toastTimer = 0;
-
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("show");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
-  }
-
-  async function copyText(text, label) {
-    let ok = false;
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await Promise.race([
-          navigator.clipboard.writeText(text),
-          new Promise((_, reject) => window.setTimeout(reject, 500))
-        ]);
-        ok = true;
-      } catch (_) {
-        ok = false;
-      }
-    }
-    if (!ok) {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      area.setSelectionRange(0, area.value.length);
-      try {
-        ok = document.execCommand("copy");
-      } catch (_) {
-        ok = false;
-      }
-      document.body.removeChild(area);
-    }
-    showToast(ok ? `已复制${label || "内容"}，可直接粘贴使用` : "复制未成功，请长按或手动复制链接");
-  }
-
-  document.querySelectorAll("[data-copy], [data-copy-text]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      let value = btn.dataset.copy || "";
-      let label = btn.dataset.label || "内容";
-      if (btn.dataset.copyText) {
-        const key = btn.dataset.copyText;
-        value = (window.SHARE_TEXTS && window.SHARE_TEXTS[key]) || "";
-        label = "分享文案（含链接与口令）";
-      }
-      if (!value) return;
-      copyText(value, label);
-      btn.classList.add("copied");
-      window.setTimeout(() => btn.classList.remove("copied"), 1200);
-    });
-  });
-
   const cards = [...document.querySelectorAll(".link-card")];
   const canvas = document.getElementById("petals");
   const context = canvas.getContext("2d", { alpha: true });

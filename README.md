@@ -4,15 +4,17 @@
 
 线上地址：https://sky91n.github.io/daji/
 
+## 页面结构
+
+1. **四网盘导航**：百度网盘、夸克网盘、UC 网盘、中国移动云盘，点击整张卡片直达分享页（百度提取码 `8888`）。四盘卡片下方合并了一小条 **光遇辅助及教程** 入口，跳转至 GitHub 仓库 https://github.com/sky91n/sky-nav 。
+2. **使用教程区**（`#tutorials`）：教程 01 光遇登录相关（华为 / 荣耀 / vivo / 苹果 / 九端登录），教程 02 基础使用说明。
+
 ## 文件说明
 
-- `index.html`：页面结构、四个网盘链接与分享文案（`window.SHARE_TEXTS`）。
+- `index.html`：页面结构与文案。
 - `style.css`：粉色主题样式、桌面与移动端背景切换（`bg.jpg` / `bg-mobile.jpg`）。
-- `app.js`：复制链接/分享文案、浮动爱心特效与交互反馈。
-- `bg.jpg`：桌面端裁切背景（2560×1440，人物居右、左侧留白给导航面板）。
-- `bg-mobile.jpg`：移动端裁切背景（1080×1920，上方保留完整人物与狐耳）。
-- `index.html` 中 `id="tutorials"` 的 `tutorial-section` 为预留教程区，可直接在 `tutorial-grid` 内修改或替换卡片补充教程内容。
+- `app.js`：浮动爱心特效与鼠标/触摸交互反馈。
 
-## 更新网盘链接
+## 更新方法
 
-修改 `index.html` 里卡片 `<a class="card-main" href="...">` 的地址、`data-copy` 链接，以及底部 `window.SHARE_TEXTS` 中的分享文案后，推送 `main` 分支即可自动部署。
+修改文件后提交并推送到 `main` 分支，GitHub Pages 会自动重新部署。更新 CSS / JS 后可同步递增 `index.html` 中 `style.css?v=` 和 `app.js?v=` 的数字，避免旧缓存。
